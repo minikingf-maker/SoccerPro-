@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoccerPro</title>
+<style>
+:root{--blue:#168cff;--blue2:#0b5dcc;--bg:#05070b;--card:#0c1119;--line:#182536;--text:#f4f7fb;--muted:#8fa1b8;--green:#31d07c;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#071b35 0,#05070b 35%);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:245px;background:#070a10;border-right:1px solid var(--line);padding:24px 16px;position:fixed;top:0;bottom:0}.logo{font-size:28px;font-weight:900;color:var(--blue);letter-spacing:.5px;margin:0 10px 28px}.nav button{display:block;width:100%;border:0;background:transparent;color:#a9b7c9;text-align:left;padding:13px 14px;border-radius:10px;margin:4px 0}.nav button.active,.nav button:hover{background:#0d1b2d;color:#fff}.main{margin-left:245px;width:calc(100% - 245px);padding:28px;max-width:1500px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:25px}.top h1{margin:0;font-size:30px}.profile-pill{border:1px solid var(--line);background:var(--card);padding:9px 13px;border-radius:12px;color:#cbd7e6}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.card{background:linear-gradient(145deg,#0c121b,#080c12);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px #0004}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.stat{font-size:30px;font-weight:800;margin-top:8px}.muted{color:var(--muted);font-size:13px}.bar{height:9px;background:#121b27;border-radius:9px;overflow:hidden;margin-top:13px}.fill{height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:9px}.section{display:none}.section.active{display:block}.hero{padding:25px;border-radius:18px;background:linear-gradient(110deg,#0a1b30,#0a0e15);border:1px solid #12365e;margin-bottom:18px}.hero h2{margin:0 0 7px;font-size:25px}.hero p{margin:0;color:#aebbd0}.list{display:grid;gap:10px}.item{padding:13px;border:1px solid var(--line);border-radius:11px;background:#090e15}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.input,.select,.textarea{width:100%;background:#070b11;color:#fff;border:1px solid #203044;border-radius:10px;padding:11px}.btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.btn.secondary{background:#111a26;border:1px solid #26384e}.tag{display:inline-block;padding:5px 8px;border-radius:999px;background:#102846;color:#6eb8ff;font-size:12px}.calendar{display:grid;gap:9px}.time{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}.timebox{border-left:3px solid var(--blue);background:#0b131e;padding:11px;border-radius:8px}.danger{color:#ff7777}.good{color:var(--green)}.food-grid,.drill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.food,.drill{padding:13px;background:#0a111a;border:1px solid var(--line);border-radius:11px}.macro{display:flex;gap:12px;margin-top:12px}.macro div{flex:1;padding:12px;background:#090f17;border:1px solid var(--line);border-radius:10px}.small{font-size:12px}.check{display:flex;align-items:center;gap:8px}.check input{accent-color:var(--blue)}.profile{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.note{padding:12px;background:#081522;border-left:3px solid var(--blue);border-radius:8px;color:#b9c8da}.toast{position:fixed;right:20px;bottom:20px;background:#0c1723;border:1px solid #234668;padding:12px 16px;border-radius:10px;display:none}.toast.show{display:block}
+@media(max-width:900px){.side{width:75px}.logo{font-size:0}.logo:after{content:"SP";font-size:22px}.nav button{font-size:0;text-align:center}.nav button:before{content:"•";font-size:20px}.main{margin-left:75px;width:calc(100% - 75px);padding:18px}.span-3,.span-4,.span-6,.span-8{grid-column:span 12}.food-grid,.drill-grid,.profile{grid-template-columns:1fr}}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SoccerPro">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo">SoccerPro</div>
+  <div class="nav">
+    <button class="active" data-page="dashboard">Dashboard</button>
+    <button data-page="schedule">My Day</button>
+    <button data-page="progress">Soccer Progress</button>
+    <button data-page="nutrition">Nutrition</button>
+    <button data-page="recovery">Recovery</button>
+    <button data-page="drills">Drills</button>
+    <button data-page="profile">Profile</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted">Your soccer life, organized in one place.</div></div><div class="profile-pill" id="profilePill">Set up your profile →</div></div>
+
+  <section id="dashboard" class="section active">
+    <div class="hero"><h2 id="welcome">Welcome to SoccerPro ⚽</h2><p>Track your training, school, nutrition, recovery and progress.</p></div>
+    <div class="grid">
+      <div class="card span-3"><div class="muted">Weekly training</div><div class="stat">4 <span class="muted">sessions</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
+      <div class="card span-3"><div class="muted">Soccer progress</div><div class="stat" id="dashRating">72</div><div class="muted">overall level</div></div>
+      <div class="card span-3"><div class="muted">Nutrition</div><div class="stat" id="dashProtein">0g</div><div class="muted">protein logged today</div></div>
+      <div class="card span-3"><div class="muted">Recovery</div><div class="stat">Good</div><div class="muted">keep listening to your body</div></div>
+      <div class="card span-8"><h3>Today's plan</h3><div id="dashPlan" class="calendar"></div></div>
+      <div class="card span-4"><h3>Quick actions</h3><div class="list">
+        <button class="btn" onclick="go('schedule')">Build my day</button>
+        <button class="btn secondary" onclick="go('nutrition')">Log food</button>
+        <button class="btn secondary" onclick="go('recovery')">Check soreness</button>
+        <button class="btn secondary" onclick="go('drills')">Get drills</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="schedule" class="section">
+    <div class="hero"><h2>My Day Planner</h2><p>Add everything you need to do. SoccerPro creates a plan, and you can change any time.</p></div>
+    <div class="grid">
+      <div class="card span-4"><h3>Add activity</h3>
+        <input id="taskName" class="input" placeholder="Homework, training, hangout..."><br><br>
+        <select id="taskType" class="select"><option>School</option><option>Soccer</option><option>Food</option><option>Chores</option><option>Hangout</option><option>Other</option></select><br><br>
+        <input id="taskDuration" class="input" type="number" min="10" step="5" value="60" placeholder="Minutes"><br><br>
+        <label class="muted">Preferred start (optional)</label><input id="taskStart" class="input" type="time" value="16:00"><br><br>
+        <button class="btn" onclick="addTask()">Add +</button>
+      </div>
+      <div class="card span-8"><h3>Schedule</h3><div id="scheduleList" class="calendar"></div><br><button class="btn secondary" onclick="autoSchedule()">Auto-schedule everything</button></div>
+    </div>
+  </section>
+
+  <section id="progress" class="section">
+    <div class="hero"><h2>Soccer Progress</h2><p>Log sessions and watch your skills improve over time.</p></div>
+    <div class="grid">
+      <div class="card span-6"><h3>Skill ratings</h3>
+        <label>Dribbling <input id="drib" type="range" min="1" max="100" value="72" oninput="skillUpdate()"></label><span id="dribV">72</span><br><br>
+        <label>Passing <input id="pass" type="range" min="1" max="100" value="75" oninput="skillUpdate()"></label><span id="passV">75</span><br><br>
+        <label>Shooting <input id="shoot" type="range" min="1" max="100" value="68" oninput="skillUpdate()"></label><span id="shootV">68</span><br><br>
+        <label>Speed <input id="speed" type="range" min="1" max="100" value="70" oninput="skillUpdate()"></label><span id="speedV">70</span><br><br>
+        <label>Defending <input id="defend" type="range" min="1" max="100" value="65" oninput="skillUpdate()"></label><span id="defendV">65</span>
+      </div>
+      <div class="card span-6"><h3>Log a training session</h3>
+        <input id="sessionName" class="input" placeholder="e.g. Ball mastery"><br><br>
+        <input id="sessionMin" class="input" type="number" value="60" placeholder="Minutes"><br><br>
+        <select id="sessionFocus" class="select"><option>Dribbling</option><option>Passing</option><option>Shooting</option><option>Speed</option><option>Defending</option><option>Fitness</option></select><br><br>
+        <button class="btn" onclick="logSession()">Save session</button>
+        <div id="sessionHistory" class="list" style="margin-top:15px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nutrition" class="section">
+    <div class="hero"><h2>Nutrition</h2><p>Log what you eat, see estimated macros, and get soccer-friendly ideas.</p></div>
+    <div class="grid">
+      <div class="card span-5"><h3>Log food</h3><input id="foodName" class="input" placeholder="Chicken, rice, banana..."><br><br>
+        <input id="foodCarbs" class="input" type="number" placeholder="Carbs (g)"><br><br>
+        <input id="foodProtein" class="input" type="number" placeholder="Protein (g)"><br><br>
+        <input id="foodFat" class="input" type="number" placeholder="Fat (g)"><br><br>
+        <input id="foodCal" class="input" type="number" placeholder="Calories (optional)"><br><br>
+        <select id="foodQuality" class="select"><option>Healthy / balanced</option><option>Okay sometimes</option><option>Low nutrient</option></select><br><br>
+        <button class="btn" onclick="logFood()">Log meal</button>
+      </div>
+      <div class="card span-7"><h3>Today's totals</h3><div class="macro"><div><b id="carbTotal">0g</b><div class="muted">Carbs</div></div><div><b id="proteinTotal">0g</b><div class="muted">Protein</div></div><div><b id="fatTotal">0g</b><div class="muted">Fat</div></div><div><b id="calTotal">0</b><div class="muted">Calories</div></div></div>
+        <h3 style="margin-top:22px">Food ideas</h3><div class="food-grid"><div class="food"><b>Pre-training</b><p class="muted">Banana + yogurt + oats</p></div><div class="food"><b>Post-training</b><p class="muted">Chicken + rice + vegetables</p></div><div class="food"><b>Quick snack</b><p class="muted">Fruit + peanut butter toast</p></div></div>
+        <div class="note" style="margin-top:15px">SoccerPro gives general nutrition guidance, not medical advice. Your needs can vary with age, growth, training and other factors.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recovery" class="section">
+    <div class="hero"><h2>Recovery & Stretching</h2><p>Tell SoccerPro what feels sore and it will show gentle mobility ideas.</p></div>
+    <div class="card"><h3>Where are you sore?</h3><div class="row">
+      <select id="soreArea" class="select"><option>Hamstrings</option><option>Quads</option><option>Calves</option><option>Hip flexors</option><option>Groin</option><option>Glutes</option><option>Lower back</option><option>Ankles</option></select>
+      <select id="soreLevel" class="select"><option>Mild / tight</option><option>Moderate soreness</option><option>Severe pain</option></select>
+      <button class="btn" onclick="getRecovery()">Show stretches</button>
+    </div><div id="recoveryResult" style="margin-top:18px"></div></div>
+    <div class="card" style="margin-top:18px"><div class="note">Stop if a stretch causes sharp pain. Severe pain, swelling, instability, or an injury should be checked by a qualified professional.</div></div>
+  </section>
+
+  <section id="drills" class="section">
+    <div class="hero"><h2>Position-Based Drills</h2><p>Choose your position and what you want to improve.</p></div>
+    <div class="card"><div class="row"><select id="position" class="select"><option>Forward</option><option>Winger</option><option>Midfielder</option><option>Centre Back</option><option>Full Back</option><option>Goalkeeper</option></select><select id="focus" class="select"><option>Dribbling</option><option>Shooting</option><option>Passing</option><option>First touch</option><option>Speed</option><option>Defending</option></select><button class="btn" onclick="getDrills()">Generate drills</button></div><div id="drillResult" class="drill-grid" style="margin-top:18px"></div></div>
+  </section>
+
+  <section id="profile" class="section">
+    <div class="hero"><h2>Your Soccer Profile</h2><p>Set your details so SoccerPro can personalize your dashboard.</p></div>
+    <div class="card"><div class="profile"><input id="pName" class="input" placeholder="Name"><select id="pPosition" class="select"><option>Forward</option><option>Winger</option><option>Midfielder</option><option>Centre Back</option><option>Full Back</option><option>Goalkeeper</option></select><select id="pLevel" class="select"><option>Beginner</option><option>Recreational</option><option>Competitive</option><option>Academy</option><option>Elite</option></select><input id="pTeam" class="input" placeholder="Team / club (optional)"></div><br><button class="btn" onclick="saveProfile()">Save profile</button></div>
+  </section>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const state={tasks:[],foods:[],sessions:[],profile:{}};
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('soccerpro',JSON.stringify(state))}
+function load(){try{Object.assign(state,JSON.parse(localStorage.getItem('soccerpro'))||{})}catch(e){};renderAll()}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function go(page){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=page==='schedule'?'My Day':page==='progress'?'Soccer Progress':page[0].toUpperCase()+page.slice(1)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function addTask(){let n=$('taskName').value.trim();if(!n)return;state.tasks.push({name:n,type:$('taskType').value,min:+$('taskDuration').value||30,start:$('taskStart').value});$('taskName').value='';save();renderAll();toast('Activity added')}
+function autoSchedule(){let t=state.tasks;let cur=16*60;t.forEach(x=>{if(x.start){let [h,m]=x.start.split(':').map(Number);cur=h*60+m}x.scheduled=`${String(Math.floor(cur/60)%24).padStart(2,'0')}:${String(cur%60).padStart(2,'0')}`;cur+=x.min+10});save();renderAll();toast('Day organized')}
+function renderSchedule(){let el=$('scheduleList');el.innerHTML='';if(!state.tasks.length){el.innerHTML='<div class="muted">Add homework, training, meals, chores and hangouts above.</div>';return}state.tasks.forEach((x,i)=>{let d=document.createElement('div');d.className='time';d.innerHTML=`<div class="muted">${x.scheduled||x.start||'—'}</div><div class="timebox"><b>${x.name}</b> <span class="tag">${x.type}</span><div class="small muted">${x.min} min <button class="btn secondary" style="float:right;padding:5px 8px" onclick="removeTask(${i})">Remove</button></div></div>`;el.appendChild(d)})}
+function removeTask(i){state.tasks.splice(i,1);save();renderAll()}
+function renderDash(){let p=state.profile.name?`Welcome back, ${state.profile.name} ⚽`:'Welcome to SoccerPro ⚽';$('welcome').textContent=p;$('profilePill').textContent=state.profile.name?`${state.profile.name} • ${state.profile.position||''}`:'Set up your profile →';let plan=$('dashPlan');plan.innerHTML='';state.tasks.slice(0,5).forEach(x=>{plan.innerHTML+=`<div class="item"><b>${x.scheduled||x.start||'—'}</b> &nbsp; ${x.name} <span class="tag">${x.type}</span></div>`});$('dashProtein').textContent=state.foods.reduce((a,x)=>a+x.protein,0)+'g'}
+function logFood(){let n=$('foodName').value.trim();if(!n)return;state.foods.push({name:n,carbs:+$('foodCarbs').value||0,protein:+$('foodProtein').value||0,fat:+$('foodFat').value||0,cal:+$('foodCal').value||0,quality:$('foodQuality').value});['foodName','foodCarbs','foodProtein','foodFat','foodCal'].forEach(id=>$(id).value='');save();renderAll();toast('Food logged')}
+function renderNutrition(){let c=state.foods.reduce((a,x)=>a+x.carbs,0),p=state.foods.reduce((a,x)=>a+x.protein,0),f=state.foods.reduce((a,x)=>a+x.fat,0),cal=state.foods.reduce((a,x)=>a+x.cal,0);$('carbTotal').textContent=c+'g';$('proteinTotal').textContent=p+'g';$('fatTotal').textContent=f+'g';$('calTotal').textContent=cal}
+function logSession(){let n=$('sessionName').value.trim()||'Training';state.sessions.unshift({name:n,min:+$('sessionMin').value||60,focus:$('sessionFocus').value,date:new Date().toLocaleDateString()});$('sessionName').value='';save();renderAll();toast('Session saved')}
+function skillUpdate(){['drib','pass','shoot','speed','defend'].forEach(x=>$(x+'V').textContent=$(x).value);$('dashRating').textContent=Math.round(['drib','pass','shoot','speed','defend'].reduce((a,x)=>a+ +$(x).value,0)/5)}
+function renderSessions(){$('sessionHistory').innerHTML=state.sessions.slice(0,6).map(x=>`<div class="item"><b>${x.name}</b><div class="muted">${x.focus} • ${x.min} min • ${x.date}</div></div>`).join('')||'<div class="muted">No sessions logged yet.</div>'}
+const stretches={Hamstrings:['Gentle seated hamstring stretch — 20–30 sec each side','Standing hamstring hinge — 8 slow reps','Easy leg swings — 10 each side'],Quads:['Standing quad stretch — 20–30 sec each side','Half-kneeling hip flexor stretch — 20–30 sec each side','Easy quad mobility — 8 reps'],Calves:['Wall calf stretch — 20–30 sec each side','Bent-knee calf stretch — 20–30 sec each side','Ankle rocks — 10 each side'], 'Hip flexors':['Half-kneeling hip flexor stretch — 20–30 sec each side','Glute squeeze hold — 10 sec x 5','Gentle hip circles — 8 each direction'],Groin:['Gentle butterfly stretch — 20 sec','Adductor rock-backs — 8 reps','Wide-stance weight shifts — 8 reps'],Glutes:['Figure-four stretch — 20–30 sec each side','Glute bridge — 10 reps','Gentle hip rotations — 8 each side'],'Lower back':['Child’s pose — 20–30 sec','Cat-cow — 8 slow reps','Easy walking for 5–10 min'],'Ankles':['Knee-to-wall ankle rocks — 10 each side','Ankle circles — 10 each direction','Calf stretch — 20–30 sec']};
+function getRecovery(){let area=$('soreArea').value,level=$('soreLevel').value;if(level==='Severe pain'){$('recoveryResult').innerHTML='<div class="note danger"><b>Skip stretching for now.</b> Severe pain can mean an injury. Rest and tell a parent/coach, and consider getting checked by a qualified professional.</div>';return}$('recoveryResult').innerHTML='<div class="list">'+stretches[area].map((s,i)=>`<div class="item"><b>${i+1}. ${s.split(' — ')[0]}</b><div class="muted">${s.includes(' — ')?s.split(' — ')[1]:'Gentle and controlled'}</div></div>`).join('')+'</div>'}
+const drills={Forward:{Dribbling:['1v1 change-of-direction circuit','Cone slalom + explosive finish','Shield, turn and attack'],Shooting:['Near-post finishing','First-time finishes from cutbacks','Weak-foot finishing ladder'],'Passing':['Wall one-touch combinations','Layoff + spin + receive','Third-man passing pattern'],'First touch':['Receive across body','Aerial control into space','Back-to-goal first touch'],'Speed':['10m acceleration x 6','Change-of-direction sprints','Sprint + finish'],'Defending':['Pressing angle drill','Recovery run + tackle technique','1v1 channel defending']},Winger:{Dribbling:['1v1 wing isolation','Stop-start cone changes','Inside-outside moves'],Shooting:['Cut inside + finish','Far-post finishing','Cross-to-shot drill'],Passing:['Crossing on the move','Wall pass + overlap','Cutback accuracy'],'First touch':['Touch down the line','Receive under pressure','First touch inside'],Speed:['Flying 20s','Explosive 5m starts','Sprint + cut'],Defending:['Track runner drill','Press from wide','Back-press recovery']},Midfielder:{Dribbling:['Rondo escape turns','Receive-turn-drive','Tight-space dribbling'],Shooting:['Edge-of-box finishing','Late-arrival shots','Weak-foot strikes'],Passing:['Two-touch rondo','Long-to-short passing','Third-man combinations'],'First touch':['Half-turn receiving','Receive on back foot','Directional first touch'],Speed:['Repeat accelerations','Agility gates','Sprint recovery'],Defending:['Scanning + intercept','Pressing triggers','Cover shadow drill']},'Centre Back':{Dribbling:['Carry into midfield','Press resistance turns','Controlled forward carry'],Shooting:['Long-range technique','Set-piece finishing','Weak-foot strikes'],Passing:['Breaking lines','Diagonal switches','One-touch outlet passes'],'First touch':['Receive under press','Open-body control','Aerial first touch'],Speed:['Recovery sprints','Lateral acceleration','5-10-20m repeats'],Defending:['1v1 channel','Body positioning','Clearance + reset']},'Full Back':{Dribbling:['Overlap 1v1','Line escape dribble','Inside carry'],Shooting:['Back-post finishing','Cutback shots','Weak-foot finish'],Passing:['Crossing circuit','Third-man overlap','Progressive passes'],'First touch':['Touch down line','Receive inside','Directional control'],Speed:['Overlap sprints','Recovery runs','Repeated 15m sprints'],Defending:['Jockeying drill','Wide 1v1','Back-post tracking']},Goalkeeper:{Dribbling:['Footwork gates','Pressure passing','First touch + pass'],Shooting:['Reaction saves','Low-shot technique','High-shot handling'],Passing:['Short distribution','Driven long pass','Third-man build-out'],'First touch':['Back-pass control','First touch away from pressure','Receive + release'],Speed:['Explosive lateral pushes','5m reaction sprints','Set-position movement'],Defending:['Angle play','1v1 spread technique','Cross claiming']}}
+function getDrills(){let pos=$('position').value,f=$('focus').value;let arr=drills[pos][f]||[];$('drillResult').innerHTML=arr.map((x,i)=>`<div class="drill"><span class="tag">Drill ${i+1}</span><h3>${x}</h3><p class="muted">3 sets • Focus on quality and controlled technique.</p></div>`).join('')}
+function saveProfile(){state.profile={name:$('pName').value.trim()||'Player',position:$('pPosition').value,level:$('pLevel').value,team:$('pTeam').value.trim()};save();renderAll();toast('Profile saved')}
+function renderProfile(){let p=state.profile;if(p.name){$('pName').value=p.name;$('pPosition').value=p.position||'Forward';$('pLevel').value=p.level||'Beginner';$('pTeam').value=p.team||''}}
+function renderAll(){renderSchedule();renderDash();renderNutrition();renderSessions();renderProfile()}
+load();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+}
+</script>
+</body>
+
+</html>
